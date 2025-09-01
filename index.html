@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Limited Offer — Countdown</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    /* Minimal inline CSS so it works without extra files */
+    :root { --bg: rgba(0,0,0,0.78); --accent: #ff3b30; }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:#0b0c10;
+      padding:16px;
+    }
+    .banner{
+      position:relative;
+      width:100%;
+      max-width:960px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,.45);
+      background:#fff;
+    }
+    .banner img{
+      display:block;
+      width:100%;
+      height:auto;
+    }
+    .countdown{
+      position:absolute;
+      right:16px;
+      bottom:16px;
+      display:flex;
+      gap:10px;
+      background:var(--bg);
+      color:#fff;
+      padding:12px 14px;
+      border-radius:12px;
+      align-items:center;
+      backdrop-filter:blur(2px);
+      font-weight:600;
+    }
+    .badge{
+      font-size:12px;
+      font-weight:800;
+      background:var(--accent);
+      color:#fff;
+      padding:6px 8px;
+      border-radius:10px;
+    }
+    .unit{ text-align:center; min-width:62px; }
+    .value{ font-size:22px; font-weight:900; line-height:1; }
+    .label{ font-size:11px; opacity:.85; text-transform:uppercase; letter-spacing:.06em; }
+    @media (max-width:520px){
+      .value{ font-size:18px }
+      .unit{ min-width:50px }
+      .countdown{ padding:10px 12px; gap:8px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Put img.jpg and these files in the same folder -->
+  <div class="banner" id="offer" data-deadline="">
+    <img src="./img/img.jpg" alt="Limited Offer banner" />
+    <div class="countdown" role="timer" aria-live="polite" aria-atomic="true">
+      <span class="badge" id="status">Ends in</span>
+      <div class="unit"><div id="days" class="value">00</div><div class="label">Days</div></div>
+      <div class="unit"><div id="hours" class="value">00</div><div class="label">Hours</div></div>
+      <div class="unit"><div id="mins" class="value">00</div><div class="label">Mins</div></div>
+      <div class="unit"><div id="secs" class="value">00</div><div class="label">Secs</div></div>
+    </div>
+  </div>
+
+  <script src="./index.js"></script>
+</body>
+</html>
